@@ -1,0 +1,7 @@
+.env
+*.session
+session.txt
+node_modules
+scraped_data
+channel_posts.json
+anon.session
