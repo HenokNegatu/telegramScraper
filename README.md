@@ -29,7 +29,7 @@ A modular, high-performance Telegram scraping library built with [GramJS](https:
 
 ## 📖 Usage
 
-### Core Library
+### Core Library Example
 You can import the `TelegramScraper` class into any script:
 
 ```typescript
@@ -48,7 +48,26 @@ To harvest Amharic text for the `amharic-keyboard-ai` project:
 ```bash
 bun run harvest_amharic.ts
 ```
-This script filters for Ethiopic script characters and cleans the text before saving it to the specified data directory.
+
+### API Reference
+
+#### `TelegramScraper` Class
+
+**`new TelegramScraper(apiId: number, apiHash: string)`**
+- `apiId`: Your Telegram API ID.
+- `apiHash`: Your Telegram API Hash.
+
+**`connect(): Promise<void>`**
+- Establishes connection and handles authentication if needed.
+- Saves/loads session from `session.txt`.
+
+**`scrapeChannel(channelIdentifier: string, limit: number, onMessage: (msg: any) => void): Promise<void>`**
+- `channelIdentifier`: The channel username (e.g., `@ExampleChannel`) or ID.
+- `limit`: The maximum number of messages to fetch.
+- `onMessage`: A callback function that executes for every message object found.
+
+**`disconnect(): Promise<void>`**
+- Safely closes the Telegram connection.
 
 ## 📂 Project Structure
 
